@@ -1,0 +1,108 @@
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+@page coverPage {
+  margin: 0;
+}
+
+
+/* Print Specific Styles */
+@media print {
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  .print-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cover-page {
+    page: coverPage;
+    width: 210mm;
+    height: 297mm;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Make the image fill the entire A4 area */
+  .full-bleed-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* This stretches/crops to fill without distortion */
+    display: block;
+  }
+
+  /* IMPORTANT: Since we set page margin to 0, 
+     we must add padding back to your DATA sections 
+     so the text doesn't touch the edge of the paper. */
+  section:not(.cover-page) {
+    padding: 20mm;
+    /* This acts as your 'new' page margin */
+    box-sizing: border-box;
+  }
+
+  /* Force a new page for each State section */
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+    display: block;
+  }
+
+  .keep-together {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  table {
+table-layout: fixed; /* Forces uniform column widths */
+    width: 100%;
+    border-collapse: collapse;
+    page-break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group; /* Ensures header repeats on every new page */
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  /* Remove links/URLs that browsers sometimes add automatically */
+  a[href]:after {
+    content: none !important;
+  }
+
+  .bg-green-600 {
+    background-color: #16a34a !important;
+  }
+  
+  .bg-red-600 {
+    background-color: #dc2626 !important;
+  }
+
+  .bg-gray-400 {
+    background-color: #9ca3af !important;
+  }
+
+  .bg-gray-100 {
+    background-color: #f3f4f6 !important;
+  }
+
+  .text-white {
+    color: white !important;
+  }
+}
